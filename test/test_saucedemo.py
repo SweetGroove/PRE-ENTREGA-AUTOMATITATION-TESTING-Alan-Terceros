@@ -18,14 +18,8 @@ def test_login(driver):
 
     login_saucedemo(driver)
     assert "/inventory.html" in driver.current_url
-    titulo = driver.find_elements(By.CSS_SELECTOR, "div.header_secondary_container .title").text
+    titulo = driver.find_element(By.CSS_SELECTOR, "div.header_secondary_container .title").text
     assert titulo == "Products"
-    #login de user y password
-    #click al boton de login
-
-    #rediriga a la pagina de inventario
-
-    #verificar el titulo de la pagina(ventanita)
 
 def test_catalogo(driver):
     login_saucedemo(driver)
@@ -33,13 +27,13 @@ def test_catalogo(driver):
     products = driver.find_elements(By.CLASS_NAME, "inventory_item")
     assert len(products) > 0
     
-def test_carrito():
+def test_carrito(driver):
     login_saucedemo(driver)
 
     products = driver.find_elements(By.CLASS_NAME, "inventory_item")
     total_products = len(products)
 
-    products[0].find_elements(By.TAG_NAME, "button").click()
+    products[0].find_element(By.TAG_NAME, "button").click()
 
     badge = driver.find_element(By.CLASS_NAME,"shopping_cart_badge").text
-    assert int(badge)> 0
+    assert int(badge) > 0
