@@ -1,5 +1,7 @@
 Pre entrega QA - Constancia de avances en el curso
 
+Tecnologias utilizadas: python - pytest - selenium web driver - git
+
 Los test son los siguientes:
 
     1.  Automatización de login
